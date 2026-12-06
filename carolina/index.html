@@ -3,459 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Crónicas del Pantano 3D — Carolina Duque</title>
+<title>El cuento de Carolina Duque</title>
 <style>
 *{box-sizing:border-box}
-:root{
-  --paper:#eee1bf;--paper2:#dcc493;--ink:#362a21;
-  --leather1:#54351e;--leather2:#26160d;--gold:#b9873c;
-  --blue:#283d75;--red:#873c30;--green:#45602c;
-}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{
-  font-family:Georgia,"Times New Roman",serif;
-  background:
-    radial-gradient(ellipse at center,#24211b 0%,#12100d 55%,#050504 100%);
-  color:var(--ink);
-}
-.tableGlow{
-  position:fixed;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 62%,rgba(151,120,76,.16),transparent 45%);
-}
-.scene{
-  position:relative;width:100%;height:100%;display:grid;place-items:center;
-  perspective:2200px;overflow:hidden;
-}
-.scene:after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  box-shadow:inset 0 0 170px 45px rgba(0,0,0,.8);z-index:80;
-}
-.bookShell{
-  width:min(88vw,940px);height:min(74vh,630px);
-  position:relative;transform-style:preserve-3d;
-  transform:rotateX(7deg) rotateZ(-1deg) scale(.78);
-  transition:transform 1.6s cubic-bezier(.18,.75,.18,1);
-  filter:drop-shadow(0 34px 30px rgba(0,0,0,.7));
-}
-.bookShell.opened{transform:rotateX(3deg) rotateZ(0deg) scale(1)}
-.closedHint{
-  position:absolute;left:50%;bottom:-70px;transform:translateX(-50%);
-  color:#e6d8b6;font-size:14px;letter-spacing:.08em;z-index:90;white-space:nowrap;
-  opacity:.85;text-shadow:0 2px 8px #000;
-}
-.bookShell.opened .closedHint{opacity:0}
-
-.backCover{
-  position:absolute;inset:1%;border-radius:18px 28px 28px 18px;
-  background:linear-gradient(145deg,#5b3a22,#2a170e 70%);
-  box-shadow:inset 0 0 0 3px #755030,inset 0 0 45px #0008;
-  transform:translateZ(-13px);
-}
-.pageEdges{
-  position:absolute;left:2.3%;right:1.7%;top:2.7%;bottom:2.5%;
-  border-radius:12px 22px 22px 12px;
-  background:
-    repeating-linear-gradient(0deg,#d5b880 0 2px,#e5cf9f 2px 4px);
-  box-shadow:inset 0 0 0 1px #ad8d59,0 6px 10px #0005;
-  transform:translateZ(-4px);
-}
-.spread{
-  position:absolute;left:3%;right:2.2%;top:3.6%;bottom:3.4%;
-  border-radius:11px 20px 20px 11px;overflow:hidden;
-  background:
-    radial-gradient(circle at 28% 20%,rgba(255,255,255,.35),transparent 28%),
-    linear-gradient(90deg,#ead8ad 0 48.7%,#ac9367 49.5%,#7e6848 50%,#af966a 50.5%,#efe1bf 51.3% 100%);
-  box-shadow:inset 0 0 30px rgba(109,78,40,.18);
-}
-.spread:before{
-  content:"";position:absolute;left:49.55%;top:0;bottom:0;width:.9%;
-  background:linear-gradient(90deg,rgba(90,63,36,.15),rgba(69,47,27,.42),rgba(255,255,255,.12));
-  box-shadow:0 0 10px #5f43284d;z-index:10;
-}
-.page{
-  position:absolute;inset:0;display:none;grid-template-columns:1fr 1fr;
-}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080706}
+body{font-family:Georgia,"Times New Roman",serif}
+.scene{position:relative;width:100%;height:100%;display:grid;place-items:center;perspective:2400px;background:
+radial-gradient(ellipse at 50% 42%,rgba(145,118,78,.18),transparent 35%),
+radial-gradient(ellipse at 50% 60%,#1a1712 0,#0d0b09 52%,#050504 100%)}
+.spotlight{position:absolute;inset:-15% 15% 35%;background:radial-gradient(ellipse at center,rgba(245,226,181,.18),rgba(245,226,181,.05) 35%,transparent 70%);filter:blur(14px);pointer-events:none}
+.book{position:relative;width:min(88vw,920px);aspect-ratio:1.48/1;transform-style:preserve-3d;transform:rotateX(8deg) rotateZ(-1deg) scale(.86);transition:transform 1.7s cubic-bezier(.18,.78,.18,1);filter:drop-shadow(0 34px 34px rgba(0,0,0,.75))}
+.book.opened{transform:rotateX(4deg) rotateZ(0) scale(1)}
+.back{position:absolute;inset:0;border-radius:20px 30px 30px 20px;background:linear-gradient(145deg,#684426,#2c190f);box-shadow:inset 0 0 0 3px #8a6239,inset 0 0 60px #0009;transform:translateZ(-16px)}
+.pagesEdge{position:absolute;left:2.1%;right:1.6%;top:2.6%;bottom:2.4%;border-radius:14px 24px 24px 14px;background:repeating-linear-gradient(0deg,#d4b67f 0 2px,#ead2a3 2px 4px);box-shadow:0 8px 16px #0006;transform:translateZ(-6px)}
+.spread{position:absolute;left:3%;right:2.2%;top:3.4%;bottom:3.2%;border-radius:12px 22px 22px 12px;overflow:hidden;background:linear-gradient(90deg,#efe2c3 0 48.9%,#b49b70 49.5%,#806946 50%,#b49b70 50.5%,#f0e3c3 51.1% 100%);box-shadow:inset 0 0 28px rgba(110,78,40,.18)}
+.spread:after{content:"";position:absolute;left:49.5%;top:0;bottom:0;width:1%;background:linear-gradient(90deg,rgba(87,61,34,.05),rgba(69,48,28,.42),rgba(255,255,255,.12));z-index:20}
+.page{position:absolute;inset:0;display:none;grid-template-columns:1fr 1fr}
 .page.active{display:grid}
-.sheet{
-  position:absolute;left:50%;right:0;top:0;bottom:0;z-index:25;
-  transform-origin:left center;pointer-events:none;
-  background:linear-gradient(90deg,#ead8ad,#f3e5c5 82%,#d5bc8d);
-  box-shadow:-5px 0 15px rgba(67,47,27,.22);
-  opacity:0;
-}
-.sheet.flip{animation:pageTurn .95s ease-in-out}
-@keyframes pageTurn{
-  0%{opacity:1;transform:rotateY(0)}
-  45%{opacity:1;transform:rotateY(-82deg);filter:brightness(.9)}
-  100%{opacity:0;transform:rotateY(-178deg)}
-}
-
-.pageSide{
-  padding:clamp(26px,3.8vw,48px);
-  display:flex;flex-direction:column;justify-content:center;position:relative;
-}
-.pageSide.left{padding-right:54px}
-.pageSide.right{padding-left:54px}
-.manuscriptBorder{
-  position:absolute;inset:18px;border:3px solid var(--blue);
-  outline:1px solid #b5975b;outline-offset:5px;pointer-events:none;
-}
-.manuscriptBorder:before,.manuscriptBorder:after{
-  content:"✦";position:absolute;color:var(--red);font-size:20px;background:var(--paper);padding:0 5px;
-}
-.manuscriptBorder:before{left:15px;top:-14px}
-.manuscriptBorder:after{right:15px;bottom:-14px}
-.chapter{
-  color:#7b3e30;letter-spacing:.13em;text-transform:uppercase;font-weight:bold;
-  font-size:11px;margin-bottom:12px;
-}
-.storyTitle{
-  font-size:clamp(26px,3.2vw,42px);line-height:1;margin:0 0 15px;color:#403124;
-}
-.story{
-  margin:0;font-size:clamp(15px,1.55vw,19px);line-height:1.55;
-}
-.initial{
-  float:left;font-size:76px;line-height:.72;margin:8px 10px 0 0;
-  color:#213c73;font-weight:bold;
-  text-shadow:2px 2px 0 #c49c49;
-}
-.illumination{
-  height:54%;min-height:210px;margin-bottom:16px;position:relative;
-  border:5px solid #243b78;outline:4px solid #b78d3b;outline-offset:3px;
-  background:#e8d8aa;overflow:hidden;
-}
-.sky{position:absolute;inset:0 0 45%;background:#c8d1a0}
-.hill{
-  position:absolute;left:-10%;right:-10%;bottom:-12%;height:70%;
-  background:#54723a;border-radius:50% 48% 0 0/55% 50% 0 0;
-}
-.castle{position:absolute;right:11%;bottom:28%;width:86px;height:112px;background:#a74d32;border:3px solid #6d3023}
-.castle:before,.castle:after{content:"";position:absolute;bottom:-3px;width:32px;height:138px;background:#b05236;border:3px solid #6d3023}
-.castle:before{left:-28px}.castle:after{right:-28px}
-.towerTop{position:absolute;right:2%;bottom:140px;width:30px;height:26px;background:#344b83;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.figure{
-  position:absolute;left:18%;bottom:20%;width:46px;height:112px;
-}
-.figure:before{content:"";position:absolute;left:11px;top:0;width:24px;height:24px;background:#d8b58c;border-radius:50%}
-.figure:after{content:"";position:absolute;left:4px;top:23px;width:38px;height:88px;background:#31528a;clip-path:polygon(36% 0,64% 0,100% 100%,0 100%)}
-.flower{position:absolute;width:13px;height:13px;border-radius:50%;background:#9b4c3d;box-shadow:18px 10px #d6aa4d,34px -2px #775191}
-.fl1{left:8%;bottom:16%}.fl2{left:42%;bottom:10%}.fl3{right:7%;bottom:12%}
-.band{
-  height:34px;margin-top:auto;border-top:4px solid #203b78;border-bottom:4px solid #203b78;
-  background:repeating-linear-gradient(45deg,#b54a3c 0 14px,#d9ae4d 14px 28px,#273f79 28px 42px,#41622f 42px 56px);
-}
-.emblem{
-  width:120px;height:120px;border-radius:50%;margin:auto;
-  border:8px double #b88d40;color:#45612f;display:grid;place-items:center;font-size:58px;
-  box-shadow:inset 0 0 0 4px #7f3b32;
-}
-.smallOrnament{text-align:center;font-size:24px;color:#873c30;letter-spacing:.25em;margin-top:24px}
-.finalText{text-align:center}
-.finalText h3{font-size:clamp(30px,4vw,50px);margin:0 0 16px;color:#683a2c}
-.finalText p{font-size:clamp(16px,1.6vw,20px);line-height:1.5}
-.partyBtn{
-  margin-top:18px;border:2px solid #7d5a2c;background:#d2ac61;color:#342719;
-  padding:12px 18px;border-radius:5px;font:700 15px Georgia;
-}
-
-.frontCover{
-  position:absolute;inset:0;z-index:50;transform-origin:left center;transform-style:preserve-3d;
-  border-radius:18px 30px 30px 18px;cursor:pointer;
-  background:
-    radial-gradient(circle at 14% 18%,rgba(255,255,255,.04),transparent 9%),
-    repeating-linear-gradient(10deg,rgba(0,0,0,.025) 0 2px,transparent 2px 7px),
-    linear-gradient(145deg,var(--leather1),var(--leather2));
-  box-shadow:inset 0 0 0 4px #795333,inset 0 0 85px rgba(0,0,0,.65),0 22px 40px #0008;
-  transition:transform 1.9s cubic-bezier(.18,.75,.16,1);
-  backface-visibility:visible;
-}
-.frontCover.open{transform:rotateY(-165deg)}
-.spine{
-  position:absolute;left:19px;top:10px;bottom:10px;width:34px;border-radius:14px;
-  background:linear-gradient(90deg,#1f120b,#5b3a22 40%,#2b190f 80%);
-  box-shadow:6px 0 14px #0008,inset -3px 0 #8b633b;
-}
-.coverBorder{
-  position:absolute;inset:32px;border:3px double #a7793b;border-radius:11px 21px 21px 11px;
-  box-shadow:inset 0 0 0 8px #3a2315;
-}
-.coverCorners span{position:absolute;width:68px;height:68px;border:4px solid #b08243;opacity:.75}
-.c1{left:50px;top:50px;border-right:0!important;border-bottom:0!important;border-radius:18px 0 0 0}
-.c2{right:35px;top:50px;border-left:0!important;border-bottom:0!important;border-radius:0 18px 0 0}
-.c3{left:50px;bottom:35px;border-right:0!important;border-top:0!important;border-radius:0 0 0 18px}
-.c4{right:35px;bottom:35px;border-left:0!important;border-top:0!important;border-radius:0 0 18px 0}
-.coverTitle{
-  position:absolute;inset:0;display:grid;place-items:center;text-align:center;
-  color:#d6b16b;text-shadow:0 2px 3px #000;
-}
-.coverTitle .top{font-size:13px;letter-spacing:.22em;text-transform:uppercase}
-.coverTitle h1{font-size:clamp(38px,5.4vw,64px);line-height:.98;margin:14px 0}
-.coverTitle .name{font-size:clamp(20px,2.2vw,28px);font-style:italic}
-.coverTitle .sigil{font-size:34px;color:#b88b48}
-
-.nav{
-  position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;
-  display:flex;gap:8px;opacity:0;pointer-events:none;transition:.5s;
-}
-.nav.show{opacity:1;pointer-events:auto}
-.nav button,.soundBtn{
-  border:1px solid #e8d6ae66;background:#17150fdd;color:#f0e0bd;
-  padding:9px 14px;border-radius:999px;font-family:Georgia;cursor:pointer;
-}
-.soundBtn{position:fixed;right:16px;top:16px;z-index:100;width:44px;height:44px;padding:0}
-.soundLabel{position:fixed;right:66px;top:29px;color:#e9d9b6aa;font:11px Arial;z-index:99}
-.confetti{position:fixed;inset:0;z-index:90;pointer-events:none}
-.confetti i{position:absolute;top:-20px;width:8px;height:15px;background:#d9b45f;opacity:0}
-.confetti.play i{animation:fall 2.7s linear forwards}
-@keyframes fall{10%{opacity:1}to{transform:translateY(110vh) rotate(540deg);opacity:0}}
-.confetti i:nth-child(1){left:12%}.confetti i:nth-child(2){left:28%;animation-delay:.15s}.confetti i:nth-child(3){left:44%;animation-delay:.3s}.confetti i:nth-child(4){left:61%;animation-delay:.12s}.confetti i:nth-child(5){left:77%;animation-delay:.4s}.confetti i:nth-child(6){left:91%;animation-delay:.55s}
-
+.leftPage,.rightPage{position:relative;padding:4.3% 5%;overflow:hidden}
+.leftPage{padding-right:6%}.rightPage{padding-left:6%}
+.blankOrnament{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:64px;color:#b48a42;opacity:.7}
+.frame{position:absolute;inset:6%;border:3px solid #243b78;outline:1px solid #b58b43;outline-offset:5px;pointer-events:none}
+.frame:before,.frame:after{content:"◆ ◆ ◆";position:absolute;color:#b14c3d;background:#efe2c3;padding:0 6px;font-size:13px;letter-spacing:.25em}
+.frame:before{left:20px;top:-10px}.frame:after{right:20px;bottom:-10px}
+.headline{font-size:clamp(24px,3.3vw,40px);line-height:.98;margin:0 0 10px;color:#493429}
+.story{font-size:clamp(14px,1.55vw,18px);line-height:1.38;color:#3a2c22;margin:0}
+.cap{float:left;font-size:78px;line-height:.72;margin:8px 8px 0 0;color:#233d77;font-weight:bold;text-shadow:2px 2px 0 #c79c46}
+.medievalPanel{height:58%;margin:14px 0 12px;border:4px solid #243b78;outline:4px solid #b68d42;outline-offset:3px;position:relative;overflow:hidden;background:#d6d8a8}
+.hill{position:absolute;left:-10%;right:-10%;bottom:-20%;height:72%;background:#4f7138;border-radius:50% 48% 0 0/58% 56% 0 0}
+.castle{position:absolute;right:10%;bottom:18%;width:82px;height:105px;background:#b24f31;border:3px solid #713022}
+.castle:before,.castle:after{content:"";position:absolute;bottom:-3px;width:30px;height:130px;background:#bd5937;border:3px solid #713022}
+.castle:before{left:-27px}.castle:after{right:-27px}
+.princess{position:absolute;left:16%;bottom:14%;width:52px;height:124px}
+.princess:before{content:"";position:absolute;left:13px;top:0;width:25px;height:25px;background:#d8b287;border-radius:50%}
+.princess:after{content:"";position:absolute;left:4px;top:22px;width:44px;height:100px;background:#34558b;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+.crown{position:absolute;left:17px;top:-13px;width:18px;height:14px;background:#d0a13e;clip-path:polygon(0 100%,15% 20%,35% 70%,50% 0,68% 70%,85% 20%,100% 100%)}
+.flower{position:absolute;width:10px;height:10px;border-radius:50%;background:#9a463d;box-shadow:15px 7px #d6ae4a,30px -2px #76508a}
+.fl1{left:8%;bottom:12%}.fl2{left:42%;bottom:8%}
+.bottomBand{height:26px;margin-top:8px;border-top:3px solid #233d77;border-bottom:3px solid #233d77;background:repeating-linear-gradient(45deg,#b64d3c 0 13px,#d5aa45 13px 26px,#253e78 26px 39px,#45632f 39px 52px)}
+.cover{position:absolute;inset:0;z-index:50;transform-origin:left center;transform-style:preserve-3d;border-radius:20px 31px 31px 20px;background:
+repeating-linear-gradient(12deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),
+linear-gradient(145deg,#624021,#2a170d);box-shadow:inset 0 0 0 4px #825b34,inset 0 0 80px #000a,0 24px 42px #0009;transition:transform 1.9s cubic-bezier(.18,.78,.18,1);cursor:pointer}
+.cover.open{transform:rotateY(-166deg)}
+.spine{position:absolute;left:18px;top:9px;bottom:9px;width:34px;border-radius:15px;background:linear-gradient(90deg,#211209,#5b3920 42%,#27160d 80%);box-shadow:7px 0 13px #0008,inset -3px 0 #8e653a}
+.coverBorder{position:absolute;inset:35px;border:3px double #b18549;border-radius:11px 23px 23px 11px;box-shadow:inset 0 0 0 8px #3b2415}
+.corner{position:absolute;width:70px;height:70px;border-color:#b18549;border-style:solid;opacity:.8}
+.tl{left:52px;top:52px;border-width:4px 0 0 4px;border-radius:18px 0 0 0}.tr{right:38px;top:52px;border-width:4px 4px 0 0;border-radius:0 18px 0 0}.bl{left:52px;bottom:38px;border-width:0 0 4px 4px;border-radius:0 0 0 18px}.br{right:38px;bottom:38px;border-width:0 4px 4px 0;border-radius:0 0 18px 0}
+.coverText{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d9b36d;text-shadow:0 2px 3px #000}
+.coverText small{letter-spacing:.18em;text-transform:uppercase}.coverText h1{font-size:clamp(36px,5vw,60px);line-height:.98;margin:14px 0}.coverText .sigil{font-size:35px}
+.hint{position:absolute;left:50%;bottom:-60px;transform:translateX(-50%);color:#e8d8b3;font-size:14px;letter-spacing:.08em;white-space:nowrap;text-shadow:0 2px 8px #000;transition:.4s}.book.opened .hint{opacity:0}
+.turnSheet{position:absolute;left:50%;right:0;top:0;bottom:0;background:linear-gradient(90deg,#edddba,#f3e7cb 80%,#d9bf8d);transform-origin:left center;z-index:30;opacity:0;pointer-events:none;box-shadow:-5px 0 15px rgba(0,0,0,.2)}
+.turnSheet.flip{animation:flip .9s ease-in-out}
+@keyframes flip{0%{opacity:1;transform:rotateY(0)}45%{opacity:1;transform:rotateY(-85deg)}100%{opacity:0;transform:rotateY(-178deg)}}
+.nav{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:flex;gap:8px;opacity:0;pointer-events:none;transition:.5s}.nav.show{opacity:1;pointer-events:auto}.nav button,.sound{border:1px solid #ead9b866;background:#12100de8;color:#f0dfbc;padding:9px 14px;border-radius:999px;font-family:Georgia;cursor:pointer}.sound{position:fixed;right:16px;top:16px;z-index:100;width:44px;height:44px;padding:0}
+.party{margin-top:16px;border:2px solid #7d592c;background:#d6ad60;color:#352619;padding:10px 14px;font:700 14px Georgia}
+.conf{position:fixed;inset:0;z-index:90;pointer-events:none}.conf i{position:absolute;top:-18px;width:8px;height:14px;background:#d7b15a;opacity:0}.conf.play i{animation:fall 2.6s linear forwards}@keyframes fall{10%{opacity:1}to{transform:translateY(110vh) rotate(540deg);opacity:0}}.conf i:nth-child(1){left:12%}.conf i:nth-child(2){left:28%;animation-delay:.15s}.conf i:nth-child(3){left:45%;animation-delay:.3s}.conf i:nth-child(4){left:62%;animation-delay:.12s}.conf i:nth-child(5){left:78%;animation-delay:.4s}.conf i:nth-child(6){left:91%;animation-delay:.55s}
 @media(max-width:760px){
-  .bookShell{width:96vw;height:71vh;transform:rotateX(4deg) scale(.82)}
-  .bookShell.opened{transform:rotateX(2deg) scale(1)}
-  .page{grid-template-columns:1fr}
-  .pageSide.right{display:none}
-  .pageSide.left{padding:28px 28px 72px}
-  .manuscriptBorder{inset:13px}
-  .story{font-size:16px;line-height:1.45}
-  .storyTitle{font-size:31px}
-  .frontCover{border-radius:13px 23px 23px 13px}
-  .coverTitle h1{font-size:42px}
-  .nav{bottom:8px;width:96%;justify-content:center;flex-wrap:wrap}
+ .book{width:96vw;transform:rotateX(5deg) scale(.9)}.book.opened{transform:rotateX(2deg) scale(1)}
+ .leftPage,.rightPage{padding:5% 6%}.headline{font-size:23px}.story{font-size:12px;line-height:1.28}.cap{font-size:54px}.medievalPanel{height:49%;min-height:0}.blankOrnament{font-size:44px}
+ .nav{bottom:7px;width:96%;justify-content:center;flex-wrap:wrap}.nav button{font-size:12px;padding:8px 10px}
 }
 </style>
 </head>
 <body>
-<div class="tableGlow"></div>
-<button class="soundBtn" id="soundBtn" aria-label="Música">🔇</button>
-<div class="soundLabel">música</div>
-
+<button class="sound" id="sound">🔇</button>
 <div class="scene">
-  <div class="bookShell" id="bookShell">
-    <div class="backCover"></div>
-    <div class="pageEdges"></div>
+<div class="spotlight"></div>
+<div class="book" id="book">
+  <div class="back"></div>
+  <div class="pagesEdge"></div>
+  <div class="spread">
+    <div class="turnSheet" id="turnSheet"></div>
 
-    <div class="spread">
-      <div class="sheet" id="sheet"></div>
-
-      <section class="page active" data-page="0">
-        <div class="pageSide left">
-          <div class="manuscriptBorder"></div>
-          <div class="emblem">❦</div>
-          <div class="smallOrnament">✦ ❧ ✦</div>
+    <section class="page active" data-page="0">
+      <div class="leftPage"><div class="blankOrnament">❦</div></div>
+      <div class="rightPage">
+        <div class="frame"></div>
+        <h2 class="headline">Érase una vez...</h2>
+        <div class="medievalPanel">
+          <div class="hill"></div>
+          <div class="castle"></div>
+          <div class="princess"><div class="crown"></div></div>
+          <span class="flower fl1"></span><span class="flower fl2"></span>
         </div>
-        <div class="pageSide right">
-          <div class="manuscriptBorder"></div>
-          <div class="chapter">Crónicas del Pantano 3D</div>
-          <h2 class="storyTitle">Érase una vez...</h2>
-          <div class="illumination">
-            <div class="sky"></div><div class="hill"></div>
-            <div class="castle"></div><div class="towerTop"></div><div class="figure"></div>
-            <span class="flower fl1"></span><span class="flower fl2"></span><span class="flower fl3"></span>
-          </div>
-          <p class="story"><span class="initial">E</span>n un reino muy, muy lejano —y con mucho filamento de colores— vivía una leyenda llamada <b>Carolina Duque</b>.</p>
-          <div class="band"></div>
-        </div>
-      </section>
-
-      <section class="page" data-page="1">
-        <div class="pageSide left">
-          <div class="manuscriptBorder"></div>
-          <div class="chapter">Capítulo I</div>
-          <h2 class="storyTitle">Una magia hecha por capas</h2>
-          <p class="story"><span class="initial">M</span>ientras otros buscaban tesoros en torres custodiadas por dragones, Carolina ya brillaba con luz propia. Descubrió que la verdadera magia también podía construirse capa por capa, como las cebollas… y como las figuras impresas en 3D.</p>
-          <div class="band"></div>
-        </div>
-        <div class="pageSide right">
-          <div class="manuscriptBorder"></div>
-          <div class="illumination" style="height:62%">
-            <div class="sky"></div><div class="hill"></div>
-            <div class="castle" style="right:20%;transform:scale(.8)"></div>
-            <div class="figure" style="left:38%;transform:scale(1.25)"></div>
-          </div>
-          <p class="story">Y así, entre diseños, colores y aventuras, el pantano fue llenándose de historias dignas de ser impresas.</p>
-        </div>
-      </section>
-
-      <section class="page" data-page="2">
-        <div class="pageSide left">
-          <div class="manuscriptBorder"></div>
-          <div class="chapter">Capítulo II</div>
-          <h2 class="storyTitle">La gran celebración</h2>
-          <p class="story"><span class="initial">T</span>odas las criaturas del pantano y las figuras geométricas del taller se reunieron para celebrar su gran día. Hasta el ogro más gruñón sonrió ante un pastel perfecto, moldeado capa por capa con los mejores deseos.</p>
-          <div class="band"></div>
-        </div>
-        <div class="pageSide right">
-          <div class="manuscriptBorder"></div>
-          <div class="emblem" style="font-size:45px">🎂</div>
-          <div class="smallOrnament">❧ ✦ ❧</div>
-          <p class="story" style="margin-top:24px;text-align:center">Solo faltaba que Carolina pidiera un deseo inolvidable.</p>
-        </div>
-      </section>
-
-      <section class="page" data-page="3">
-        <div class="pageSide left finalText">
-          <div class="manuscriptBorder"></div>
-          <div class="chapter">Capítulo final</div>
-          <h3>¡Feliz Cumpleaños,<br>Carolina Duque!</h3>
-          <p>Que este nuevo año esté impreso en alta resolución, sin errores de capa, lleno de aventuras épicas, risas contagiosas y un final siempre feliz.</p>
-          <button class="partyBtn" id="partyBtn">✨ Lanzar piezas 3D 🎉</button>
-        </div>
-        <div class="pageSide right">
-          <div class="manuscriptBorder"></div>
-          <div class="emblem">✦</div>
-          <div class="smallOrnament">Y vivieron felices…<br>con mucho filamento de colores.</div>
-        </div>
-      </section>
-    </div>
-
-    <div class="frontCover" id="frontCover">
-      <div class="spine"></div>
-      <div class="coverBorder"></div>
-      <div class="coverCorners"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div>
-      <div class="coverTitle">
-        <div>
-          <div class="top">✦ Crónicas del Pantano 3D ✦</div>
-          <div class="sigil">❦</div>
-          <h1>El cuento de<br>Carolina Duque</h1>
-          <div class="name">Érase una vez…</div>
-        </div>
+        <p class="story"><span class="cap">E</span>n un reino muy, muy lejano —y con mucho filamento de colores— vivía una leyenda llamada <b>Carolina Duque</b>.</p>
+        <div class="bottomBand"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="closedHint">Toca el libro para abrirlo 📖</div>
+    <section class="page" data-page="1">
+      <div class="leftPage">
+        <div class="frame"></div>
+        <h2 class="headline">Una magia hecha por capas</h2>
+        <p class="story"><span class="cap">M</span>ientras otros buscaban tesoros en torres custodiadas por dragones, Carolina ya brillaba con luz propia. Descubrió que la verdadera magia también podía construirse capa por capa, como las cebollas… y como las figuras impresas en 3D.</p>
+        <div class="bottomBand"></div>
+      </div>
+      <div class="rightPage">
+        <div class="frame"></div>
+        <div class="medievalPanel" style="height:68%">
+          <div class="hill"></div><div class="castle" style="right:17%;transform:scale(.86)"></div>
+          <div class="princess" style="left:37%;transform:scale(1.16)"></div>
+        </div>
+        <p class="story">Y así, entre diseños, colores y aventuras, el pantano fue llenándose de historias dignas de ser impresas.</p>
+      </div>
+    </section>
+
+    <section class="page" data-page="2">
+      <div class="leftPage">
+        <div class="frame"></div>
+        <h2 class="headline">La gran celebración</h2>
+        <p class="story"><span class="cap">T</span>odas las criaturas del pantano y las figuras geométricas del taller se reunieron para celebrar su gran día. Incluso el ogro más gruñón sonrió al ver un pastel perfecto, moldeado capa por capa con los mejores deseos.</p>
+        <div class="bottomBand"></div>
+      </div>
+      <div class="rightPage">
+        <div class="frame"></div>
+        <div style="font-size:74px;text-align:center;margin-top:24%">🎂</div>
+        <p class="story" style="text-align:center;margin-top:16px">Solo faltaba que Carolina pidiera un deseo inolvidable.</p>
+      </div>
+    </section>
+
+    <section class="page" data-page="3">
+      <div class="leftPage">
+        <div class="frame"></div>
+        <h2 class="headline" style="text-align:center;margin-top:18%">¡Feliz Cumpleaños,<br>Carolina Duque!</h2>
+        <p class="story" style="text-align:center">Que este nuevo año esté impreso en alta resolución, sin errores de capa, lleno de aventuras épicas, risas contagiosas y un final siempre feliz.</p>
+        <div style="text-align:center"><button class="party" id="party">✨ Lanzar piezas 3D 🎉</button></div>
+      </div>
+      <div class="rightPage">
+        <div class="frame"></div>
+        <div class="blankOrnament">✦</div>
+      </div>
+    </section>
   </div>
 
-  <div class="nav" id="nav">
-    <button id="homeBtn">← Cerrar libro</button>
-    <button id="prevBtn">← Anterior</button>
-    <button id="nextBtn">Pasar página →</button>
+  <div class="cover" id="cover">
+    <div class="spine"></div><div class="coverBorder"></div>
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="coverText"><div><small>✦ Crónicas del Pantano 3D ✦</small><div class="sigil">❦</div><h1>El cuento de<br>Carolina Duque</h1><div>Érase una vez…</div></div></div>
   </div>
+  <div class="hint">Toca el libro para abrirlo 📖</div>
 </div>
 
-<div class="confetti" id="confetti"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="nav" id="nav">
+  <button id="home">← Cerrar libro</button>
+  <button id="prev">← Anterior</button>
+  <button id="next">Pasar página →</button>
+</div>
+</div>
+<div class="conf" id="conf"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
-  const book=document.getElementById("bookShell");
-  const cover=document.getElementById("frontCover");
-  const pages=[...document.querySelectorAll(".page")];
-  const sheet=document.getElementById("sheet");
-  const nav=document.getElementById("nav");
-  const prev=document.getElementById("prevBtn");
-  const next=document.getElementById("nextBtn");
-  const home=document.getElementById("homeBtn");
-  const sound=document.getElementById("soundBtn");
-  const party=document.getElementById("partyBtn");
-  const confetti=document.getElementById("confetti");
+ const book=document.getElementById("book"),cover=document.getElementById("cover"),
+ pages=[...document.querySelectorAll(".page")],sheet=document.getElementById("turnSheet"),
+ nav=document.getElementById("nav"),prev=document.getElementById("prev"),
+ next=document.getElementById("next"),home=document.getElementById("home"),
+ sound=document.getElementById("sound"),party=document.getElementById("party"),
+ conf=document.getElementById("conf");
+ let p=0,opened=false,busy=false;
 
-  let page=0, opened=false, flipping=false;
-  let audioCtx=null, master=null, musicTimer=null, musicOn=false, step=0;
+ function render(){pages.forEach((el,i)=>el.classList.toggle("active",i===p));prev.style.display=p===0?"none":"inline-block";next.style.display=p===pages.length-1?"none":"inline-block"}
 
-  // Música ORIGINAL de cuento: arpegios suaves con campanas/harpa.
-  // Se genera en el navegador para funcionar en iPhone sin video ni archivos externos.
-  const progression=[
-    [261.63,329.63,392.00], // C
-    [220.00,261.63,329.63], // Am
-    [174.61,220.00,261.63], // F
-    [196.00,246.94,293.66]  // G
-  ];
+ function openBook(){
+   if(opened)return;opened=true;
+   book.classList.add("opened");
+   setTimeout(()=>cover.classList.add("open"),220);
+   setTimeout(()=>nav.classList.add("show"),1450);
+ }
 
-  function ensureAudio(){
-    if(!audioCtx){
-      audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-      master=audioCtx.createGain();
-      master.gain.value=.12;
-      master.connect(audioCtx.destination);
-    }
-    if(audioCtx.state==="suspended") audioCtx.resume();
-  }
+ function flipTo(n){
+   if(busy||n<0||n>=pages.length)return;busy=true;
+   sheet.classList.remove("flip");void sheet.offsetWidth;sheet.classList.add("flip");
+   setTimeout(()=>{p=n;render()},430);
+   setTimeout(()=>{sheet.classList.remove("flip");busy=false},930);
+ }
 
-  function pluck(freq,when,dur=.7){
-    const osc=audioCtx.createOscillator();
-    const gain=audioCtx.createGain();
-    const filter=audioCtx.createBiquadFilter();
-    osc.type="triangle"; osc.frequency.value=freq;
-    filter.type="lowpass"; filter.frequency.value=1800;
-    gain.gain.setValueAtTime(0.0001,when);
-    gain.gain.exponentialRampToValueAtTime(.18,when+.015);
-    gain.gain.exponentialRampToValueAtTime(.0001,when+dur);
-    osc.connect(filter);filter.connect(gain);gain.connect(master);
-    osc.start(when);osc.stop(when+dur+.05);
-  }
-
-  function bell(freq,when){
-    const osc=audioCtx.createOscillator();
-    const g=audioCtx.createGain();
-    osc.type="sine";osc.frequency.value=freq*2;
-    g.gain.setValueAtTime(.0001,when);
-    g.gain.exponentialRampToValueAtTime(.05,when+.01);
-    g.gain.exponentialRampToValueAtTime(.0001,when+1.1);
-    osc.connect(g);g.connect(master);osc.start(when);osc.stop(when+1.15);
-  }
-
-  function musicTick(){
-    if(!musicOn||!audioCtx)return;
-    const chord=progression[Math.floor(step/8)%progression.length];
-    const note=chord[step%chord.length] * (step%4===3?2:1);
-    const now=audioCtx.currentTime+.03;
-    pluck(note,now,.62);
-    if(step%8===0) bell(chord[0],now);
-    step++;
-  }
-
-  function startMusic(){
-    ensureAudio();
-    if(musicOn)return;
-    musicOn=true;sound.textContent="🔊";
-    musicTick();
-    musicTimer=setInterval(musicTick,380);
-  }
-  function stopMusic(){
-    musicOn=false;sound.textContent="🔇";
-    if(musicTimer){clearInterval(musicTimer);musicTimer=null}
-  }
-
-  function render(){
-    pages.forEach((p,i)=>p.classList.toggle("active",i===page));
-    prev.style.display=page===0?"none":"inline-block";
-    next.style.display=page===pages.length-1?"none":"inline-block";
-  }
-
-  function openBook(){
-    if(opened)return;
-    opened=true;
-    book.classList.add("opened");
-    setTimeout(()=>cover.classList.add("open"),250);
-    setTimeout(()=>nav.classList.add("show"),1450);
-    startMusic();
-  }
-
-  function flipTo(target){
-    if(flipping||target<0||target>=pages.length)return;
-    flipping=true;
-    sheet.classList.remove("flip");
-    void sheet.offsetWidth;
-    sheet.classList.add("flip");
-    setTimeout(()=>{page=target;render()},450);
-    setTimeout(()=>{sheet.classList.remove("flip");flipping=false},980);
-  }
-
-  cover.addEventListener("click",openBook);
-  next.addEventListener("click",()=>flipTo(page+1));
-  prev.addEventListener("click",()=>flipTo(page-1));
-  home.addEventListener("click",()=>{
-    nav.classList.remove("show");cover.classList.remove("open");
-    setTimeout(()=>{book.classList.remove("opened");opened=false;page=0;render()},900);
-  });
-  sound.addEventListener("click",()=>{
-    if(musicOn)stopMusic(); else startMusic();
-  });
-  party.addEventListener("click",()=>{
-    confetti.classList.remove("play");void confetti.offsetWidth;confetti.classList.add("play");
-  });
-  render();
+ cover.addEventListener("click",openBook);
+ next.addEventListener("click",()=>flipTo(p+1));
+ prev.addEventListener("click",()=>flipTo(p-1));
+ home.addEventListener("click",()=>{nav.classList.remove("show");cover.classList.remove("open");setTimeout(()=>{book.classList.remove("opened");opened=false;p=0;render()},850)});
+ sound.addEventListener("click",()=>{alert("La música exacta de All Star instrumental aún no está incrustada: necesito una fuente de audio licenciada o un archivo que puedas usar.")});
+ party.addEventListener("click",()=>{conf.classList.remove("play");void conf.offsetWidth;conf.classList.add("play")});
+ render();
 });
 </script>
 </body>
